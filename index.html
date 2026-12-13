@@ -116,16 +116,27 @@
       .header-cta{
         background:#25d366; color:#0c2e1a !important; font-weight:800 !important;
         box-shadow:0 6px 18px rgba(37,211,102,.35);
+        padding:9px 16px; text-decoration:none; border-radius:999px; display:inline-flex; align-items:center; flex:none;
       }
+      .nav-toggle{display:none; flex-direction:column; justify-content:center; align-items:center; gap:5px; width:44px; height:44px; padding:10px; background:none; border:0; cursor:pointer; flex:none; color:inherit}
+      .nav-toggle span{display:block; height:2px; width:22px; background:currentColor; border-radius:2px; transition:transform .25s ease, opacity .2s ease}
+      .nav-toggle[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+      .nav-toggle[aria-expanded="true"] span:nth-child(2){opacity:0}
+      .nav-toggle[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
       @media (max-width:920px){
         .brand{font-size:1.32rem}
         nav.main a{padding:8px 9px; font-size:.8rem}
       }
-      @media (max-width:760px){ nav.main a:not(.header-cta){display:none} }
+      @media (max-width:760px){
+        .nav-toggle{display:flex}
+        nav.main{display:none}
+        nav.main.open{display:flex; position:absolute; top:100%; left:0; right:0; flex-direction:column; align-items:stretch; gap:2px; padding:10px 14px 14px; background:color-mix(in srgb, var(--bg) 96%, transparent); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); border-bottom:1px solid var(--line); box-shadow:0 18px 30px rgba(0,0,0,.18)}
+        nav.main.open a{display:flex; padding:12px 14px; font-size:.95rem}
+      }
       @media (max-width:640px){
         .header-in{padding:11px 14px; gap:10px}
         .brand{font-size:1.22rem}
-        nav.main a.header-cta{padding:8px 14px; font-size:.8rem; white-space:nowrap}
+        .header-cta{padding:8px 14px; font-size:.8rem; white-space:nowrap}
       }
       @media (max-width:380px){ .brand{font-size:1.08rem} }
 
@@ -156,7 +167,7 @@
       .hero-meta{display:flex; flex-wrap:wrap; gap:10px 28px; margin-top:34px; padding-top:22px; border-top:1px solid rgba(255,255,255,.25); color:rgba(255,255,255,.85); font-size:.88rem}
       .hero-meta strong{font-family:"Cormorant Garamond",serif; font-size:1.35rem; color:#fff; display:block; line-height:1.1}
       .scroll-hint{position:absolute; z-index:2; right:22px; bottom:26px; color:rgba(255,255,255,.75); font-size:.72rem; letter-spacing:.24em; writing-mode:vertical-rl; text-transform:uppercase}
-      @media (max-width:640px){ .scroll-hint{display:none} .hero-in{padding:104px 18px 44px} .hero h1{font-size:2.55rem} .hero p{font-size:.97rem} }
+      @media (max-width:640px){ .scroll-hint{display:none} .hero-in{padding:104px 18px 44px} .hero h1{font-size:2.55rem} .hero p{font-size:.97rem} .hero::after{background:linear-gradient(180deg, rgba(10,7,5,.55) 0%, rgba(10,7,5,.28) 30%, rgba(10,7,5,.48) 58%, rgba(10,7,5,.9) 100%)} .hero h1, .hero p{text-shadow:0 2px 18px rgba(0,0,0,.55)} }
 
       /* ---------- Marquee ---------- */
       .marquee{background:var(--dark); color:#e9dcc4; overflow:hidden; padding:13px 0; border-block:1px solid rgba(201,154,75,.35)}
@@ -350,6 +361,7 @@
         grid-column:1 / -1; width:100%; margin-top:4px; font-size:1rem;
       }
       .quote-note{grid-column:1 / -1; margin:0; text-align:center; color:var(--ink-2); font-size:.84rem; line-height:1.5}
+      .quote-privacy{grid-column:1 / -1; margin:10px 0 0; text-align:center; color:var(--ink-2); font-size:.8rem; line-height:1.55}
       .quote-preview{
         grid-column:1 / -1; border:1px dashed color-mix(in srgb, var(--accent) 50%, transparent);
         border-radius:12px; padding:14px 16px; background:var(--bg-soft);
@@ -447,7 +459,7 @@
     <header id="topo">
       <div class="header-in">
         <a class="brand" href="#topo">Mais <em>Click</em> Fotografia</a>
-        <nav class="main" aria-label="Navegação principal">
+        <nav class="main" id="navMenu" aria-label="Navegação principal">
           <a href="#portfolio">Portfólio</a>
           <a href="#sobre">Sobre</a>
           <a href="#pacotes">Pacotes</a>
@@ -455,8 +467,9 @@
           <a href="#orcamento">Orçamento</a>
           <a href="#faq">Dúvidas</a>
           <a href="#contato">Contato</a>
-          <a class="header-cta" href="https://wa.me/5561986642530?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20pedir%20um%20or%C3%A7amento." target="_blank" rel="noopener">WhatsApp</a>
         </nav>
+        <a class="header-cta" href="https://wa.me/5561986642530?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20pedir%20um%20or%C3%A7amento." target="_blank" rel="noopener">WhatsApp</a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="navMenu" aria-label="Abrir menu"><span></span><span></span><span></span></button>
       </div>
     </header>
 
@@ -1047,6 +1060,7 @@
               Enviar solicitação no WhatsApp
             </button>
             <p class="quote-note">Você será direcionado ao WhatsApp da Júlia — (61) 98664-2530 — com a mensagem já preenchida.</p>
+            <p class="quote-privacy">Ao enviar, seus dados (nome, tipo de evento, data, horário, local e detalhes) vão direto para o WhatsApp da Mais Click Fotografia, só para responder à sua solicitação de orçamento. A gente não compartilha esses dados com ninguém. Se quiser tirar uma dúvida ou pedir a remoção dos seus dados, chama a Júlia no WhatsApp.</p>
           </form>
         </div>
       </div>
@@ -1136,6 +1150,32 @@
         function onScroll() { header.classList.toggle("scrolled", window.scrollY > 40); }
         window.addEventListener("scroll", onScroll, { passive: true });
         onScroll();
+
+        /* Menu móvel */
+        var navToggle = document.querySelector(".nav-toggle");
+        var navMenu = document.getElementById("navMenu");
+        if (navToggle && navMenu) {
+          navToggle.addEventListener("click", function () {
+            var open = navMenu.classList.toggle("open");
+            navToggle.setAttribute("aria-expanded", open ? "true" : "false");
+            navToggle.setAttribute("aria-label", open ? "Fechar menu" : "Abrir menu");
+          });
+          navMenu.querySelectorAll("a").forEach(function (a) {
+            a.addEventListener("click", function () {
+              navMenu.classList.remove("open");
+              navToggle.setAttribute("aria-expanded", "false");
+              navToggle.setAttribute("aria-label", "Abrir menu");
+            });
+          });
+          document.addEventListener("keydown", function (e) {
+            if (e.key === "Escape" && navMenu.classList.contains("open")) {
+              navMenu.classList.remove("open");
+              navToggle.setAttribute("aria-expanded", "false");
+              navToggle.setAttribute("aria-label", "Abrir menu");
+              navToggle.focus();
+            }
+          });
+        }
 
         /* Reveal ao entrar na tela */
         var revealEls = document.querySelectorAll(".reveal");
@@ -1383,6 +1423,15 @@
           if (e.key === "Escape") closeLb();
           if (e.key === "ArrowLeft") stepLb(-1);
           if (e.key === "ArrowRight") stepLb(1);
+        });
+        /* Manter o foco dentro do lightbox enquanto ele estiver aberto */
+        lb.addEventListener("keydown", function (e) {
+          if (e.key !== "Tab") return;
+          var focusables = [document.getElementById("lbClose"), document.getElementById("lbPrev"), document.getElementById("lbNext")].filter(function (el) { return el && el.offsetParent !== null; });
+          if (!focusables.length) return;
+          var first = focusables[0], last = focusables[focusables.length - 1];
+          if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+          else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
         });
         /* Deslizar no celular */
         var touchX = null;
